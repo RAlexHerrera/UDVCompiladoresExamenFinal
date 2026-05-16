@@ -1,0 +1,15 @@
+{
+  "operacion 1": {
+    "suma": {
+      "operacion 2": {
+        "multiplicacion": [14, 9],
+        "suma": [17, 62, 21]
+      },
+      "operacion 3": {
+        "suma": [56, 22.45, 9],
+        "dividir": [10],
+        "restar": [64, 26]
+      }
+    }
+  }
+}

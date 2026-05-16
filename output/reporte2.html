@@ -1,0 +1,105 @@
+<!DOCTYPE html><html><head><meta charset='UTF-8'>
+<title>Reporte Entrada 2</title>
+<style>
+body { font-family: Arial, sans-serif; max-width: 980px;
+       margin: 40px auto; background: #f5f5f5; padding: 0 20px; }
+h1 { background: #2c3e50; color: white; padding: 20px;
+     border-radius: 8px; margin-bottom: 30px; }
+h2 { color: #2c3e50; border-bottom: 2px solid #2c3e50;
+     padding-bottom: 6px; margin-top: 30px; }
+h3 { color: #555; margin: 20px 0 8px 0; font-size: 1em; }
+.expr { background: white; border-left: 5px solid #3498db;
+        padding: 14px 18px; margin: 8px 0; border-radius: 4px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.08); font-size: 1.1em; }
+.expr span { font-weight: bold; color: #2980b9; font-size: 1.15em; }
+table { width: 100%; border-collapse: collapse; background: white;
+        border-radius: 8px; overflow: hidden;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1); margin-bottom: 30px; }
+th { background: #2c3e50; color: white; padding: 12px 16px;
+     text-align: left; font-size: 0.95em; }
+td { padding: 11px 16px; border-bottom: 1px solid #ecf0f1; }
+tr:last-child td { border-bottom: none; }
+tr:nth-child(even) td { background: #f9f9f9; }
+tr:hover td { background: #eaf4ff; }
+.op-mul { color: #8e44ad; font-weight: bold; }
+.op-sum { color: #27ae60; font-weight: bold; }
+.op-div { color: #e67e22; font-weight: bold; }
+.op-res { color: #c0392b; font-weight: bold; }
+.resultado { font-weight: bold; color: #2c3e50; }
+</style></head><body>
+<h1>Reporte — Entrada 2</h1>
+<p><strong>Archivo procesado:</strong> input/entrada2.json</p>
+<h2>Expresiones completas</h2>
+<div class='expr'><span>Operación 1: 226+-29.255 = 196.745</span></div>
+<div class='expr'><span>Operación 2: (14*9)+(17+62+21) = 226</span></div>
+<div class='expr'><span>Operación 3: ((56+22.45+9)/10)-(64-26) = -29.255</span></div>
+<div class='expr'><span>Operación 3: ((56+22.45+9)/10)-(64-26) = -29.255</span></div>
+<div class='expr'><span>Operación 3: ((56+22.45+9)/10)-(64-26) = -29.255</span></div>
+<h2>Desglose por operación</h2>
+<h3>Operación 1 (Op2 + Op3)</h3>
+<table>
+<tr><th>Operando 1</th><th>Operando 2</th><th>Operación</th><th>Resultado</th></tr>
+<tr>
+  <td>226</td>
+  <td>-29.255</td>
+  <td class='op-sum'>Suma</td>
+  <td class='resultado'>196.745</td>
+</tr>
+</table>
+<h3>Operación 2</h3>
+<table>
+<tr><th>Operando 1</th><th>Operando 2</th><th>Operación</th><th>Resultado</th></tr>
+<tr>
+  <td>14</td>
+  <td>9</td>
+  <td class='op-mul'>Multiplicacion</td>
+  <td class='resultado'>126</td>
+</tr>
+<tr>
+  <td>126</td>
+  <td>17</td>
+  <td class='op-sum'>Suma</td>
+  <td class='resultado'>143</td>
+</tr>
+<tr>
+  <td>143</td>
+  <td>62</td>
+  <td class='op-sum'>Suma</td>
+  <td class='resultado'>205</td>
+</tr>
+<tr>
+  <td>205</td>
+  <td>21</td>
+  <td class='op-sum'>Suma</td>
+  <td class='resultado'>226</td>
+</tr>
+</table>
+<h3>Operación 3</h3>
+<table>
+<tr><th>Operando 1</th><th>Operando 2</th><th>Operación</th><th>Resultado</th></tr>
+<tr>
+  <td>56</td>
+  <td>22.45</td>
+  <td class='op-sum'>Suma</td>
+  <td class='resultado'>78.45</td>
+</tr>
+<tr>
+  <td>78.45</td>
+  <td>9</td>
+  <td class='op-sum'>Suma</td>
+  <td class='resultado'>87.45</td>
+</tr>
+<tr>
+  <td>87.45</td>
+  <td>10</td>
+  <td class='op-div'>Dividir</td>
+  <td class='resultado'>8.745000000000001</td>
+</tr>
+<tr>
+  <td>8.745000000000001</td>
+  <td>38</td>
+  <td class='op-res'>Restar</td>
+  <td class='resultado'>-29.255</td>
+</tr>
+</table>
+</body></html>

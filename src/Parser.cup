@@ -1,0 +1,98 @@
+package src;
+import java_cup.runtime.*;
+import java.util.*;
+
+parser code {:
+  // Cada grupo es una lista de operaciones dentro de un mismo objeto JSON
+  // Un grupo = { operacion, operandos } en orden de aparición
+  public static List<Map<String, Object>> grupoActual = new ArrayList<>();
+
+  // Todos los grupos encontrados durante el análisis
+  public static List<List<Map<String, Object>>> grupos = new ArrayList<>();
+
+  // Lista de expresiones completas para mostrar en el reporte
+  public static List<String> expresiones = new ArrayList<>();
+
+  // Formatea double sin decimales innecesarios
+  public static String fmt(double v) {
+    return v % 1 == 0 ? String.valueOf((int)v) : String.valueOf(v);
+  }
+
+  // Inicia un nuevo grupo de operaciones (al entrar a un objeto JSON)
+  public static void iniciarGrupo() {
+    grupoActual = new ArrayList<>();
+  }
+
+  // Cierra el grupo actual y lo guarda en la lista de grupos
+  public static void cerrarGrupo() {
+    if (!grupoActual.isEmpty()) {
+      grupos.add(new ArrayList<>(grupoActual));
+    }
+  }
+
+  // Registra una operación dentro del grupo actual
+  public static void registrarOperacion(List<Double> nums, String operador, String simbolo) {
+    Map<String, Object> op = new LinkedHashMap<>();
+    op.put("operacion", operador);
+    op.put("simbolo",   simbolo);
+    op.put("operandos", new ArrayList<>(nums));
+    grupoActual.add(op);
+  }
+:}
+
+terminal LBRACE, RBRACE, LBRACKET, RBRACKET, COLON, COMMA;
+terminal MULTIPLICACION, SUMA, DIVIDIR, RESTAR;
+terminal Double NUMBER;
+terminal String STRING;
+
+non terminal programa, miembros, miembro, objeto;
+non terminal List<Double> lista_nums, numeros;
+
+// Regla inicial
+programa ::= LBRACE miembros RBRACE;
+
+// Uno o varios miembros separados por coma
+miembros ::= miembro
+           | miembros COMMA miembro;
+
+// Cada miembro: clave con objeto anidado u operación
+miembro ::= STRING COLON objeto
+
+          // Multiplicación: registra en grupo actual
+          | MULTIPLICACION COLON lista_nums:nums
+          {: registrarOperacion(nums, "Multiplicacion", "*"); :}
+
+          // Suma con lista de números
+          | SUMA COLON lista_nums:nums
+          {: registrarOperacion(nums, "Suma", "+"); :}
+
+          // Suma con objeto anidado
+          | SUMA COLON objeto
+
+          // División
+          | DIVIDIR COLON lista_nums:nums
+          {: registrarOperacion(nums, "Dividir", "/"); :}
+
+          // Resta
+          | RESTAR COLON lista_nums:nums
+          {: registrarOperacion(nums, "Restar", "-"); :};
+
+// Un objeto abre un nuevo grupo, procesa sus miembros y cierra el grupo
+objeto ::= LBRACE {: iniciarGrupo(); :} miembros RBRACE {: cerrarGrupo(); :};
+
+// Lista entre corchetes
+lista_nums ::= LBRACKET numeros:n RBRACKET
+             {: RESULT = n; :};
+
+// Uno o más números
+numeros ::= NUMBER:n
+          {:
+            List<Double> l = new ArrayList<>();
+            l.add(n);
+            RESULT = l;
+          :}
+          | numeros:l COMMA NUMBER:n
+          {:
+            l.add(n);
+            RESULT = l;
+          :};
